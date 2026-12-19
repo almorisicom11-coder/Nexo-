@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>متجر Nexo | تسوق إلكتروني</title>
+  <title>متجر Nexo | قوالب رقمية</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap');
@@ -25,7 +25,7 @@
 
   <!-- Top Notice Bar -->
   <div class="bg-slate-900 text-white text-xs sm:text-sm py-2 px-4 text-center">
-    شحن سريع لجميع المدن • الدفع عند الاستلام أو عبر المحافظ المحلية • استخدم كود الخصم <span class="font-bold text-amber-300 mx-1">NEXO10</span> لخصم 10%
+    تسليم فوري عبر واتساب • الدفع عبر المحافظ المحلية • استخدم كود الخصم <span class="font-bold text-amber-300 mx-1">NEXO10</span> لخصم 10%
   </div>
 
   <!-- Header -->
@@ -37,7 +37,7 @@
         </div>
         <div>
           <h1 class="text-lg sm:text-xl font-extrabold leading-none tracking-tight text-slate-900">Nexo</h1>
-          <p class="text-[11px] text-slate-500 mt-0.5 hidden sm:block">متجرك اليومي للعناية والمنزل</p>
+          <p class="text-[11px] text-slate-500 mt-0.5 hidden sm:block">قوالب رقمية جاهزة للمحلات والمطاعم</p>
         </div>
       </div>
 
@@ -105,11 +105,11 @@
     <section class="rounded-2xl bg-gradient-to-l from-slate-900 via-slate-800 to-teal-900 text-white p-5 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-sm">
       <div class="space-y-2 max-w-xl">
         <span class="inline-block text-[11px] font-bold bg-white/15 px-3 py-1 rounded-full">متجر Nexo الإلكتروني</span>
-        <h2 class="text-2xl sm:text-3xl font-extrabold leading-tight">كل ما تحتاجه للبشرة، الشعر، الأناقة، والمنزل في مكان واحد</h2>
-        <p class="text-sm text-slate-200">اختر منتجاتك، طبّق كود الخصم، وأتمم طلبك بسهولة بالدفع عند الاستلام أو عبر المحافظ المحلية.</p>
+        <h2 class="text-2xl sm:text-3xl font-extrabold leading-tight">قوالب عربية جاهزة لمحلك أو مطعمك</h2>
+        <p class="text-sm text-slate-200">اختر قالبك وادفع عبر محفظتك، ويصلك رابط القالب على واتساب بعد تأكيد الدفع. عدّله من هاتفك في Canva.</p>
       </div>
       <div class="flex flex-wrap gap-2 shrink-0">
-        <span class="bg-white/10 border border-white/15 rounded-xl px-3 py-2 text-xs font-semibold">💵 دفع عند الاستلام</span>
+        <span class="bg-white/10 border border-white/15 rounded-xl px-3 py-2 text-xs font-semibold">⚡ تسليم عبر واتساب</span>
         <span class="bg-white/10 border border-white/15 rounded-xl px-3 py-2 text-xs font-semibold">📱 محافظ محلية</span>
       </div>
     </section>
@@ -144,10 +144,10 @@
     <!-- Payment Methods Info Strip -->
     <section class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-3 gap-4">
       <div class="flex items-start gap-3">
-        <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center text-lg shrink-0">💵</div>
+        <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center text-lg shrink-0">⚡</div>
         <div>
-          <h3 class="font-bold text-sm text-slate-900">الدفع عند الاستلام</h3>
-          <p class="text-xs text-slate-500 mt-0.5">اطلب الآن وادفع نقداً عند استلام طلبك والتأكد منه.</p>
+          <h3 class="font-bold text-sm text-slate-900">تسليم سريع</h3>
+          <p class="text-xs text-slate-500 mt-0.5">بعد تأكيد الدفع يصلك رابط القالب على واتساب.</p>
         </div>
       </div>
       <div class="flex items-start gap-3">
@@ -220,21 +220,15 @@
 
         <input id="co-name" type="text" required placeholder="الاسم الكامل" class="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm outline-none focus:border-teal-600" />
         <input id="co-phone" type="tel" required placeholder="رقم الهاتف / واتساب" class="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm outline-none focus:border-teal-600" />
-        <input id="co-city" type="text" required placeholder="المدينة والعنوان التفصيلي" class="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm outline-none focus:border-teal-600" />
+        <input id="co-city" type="text" placeholder="المدينة (اختياري)" class="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm outline-none focus:border-teal-600" />
 
         <div class="space-y-2 pt-1">
           <p class="text-xs font-bold text-slate-700">اختر وسيلة الدفع:</p>
 
-          <label class="flex items-center gap-2.5 p-3 border border-slate-200 rounded-xl cursor-pointer hover:bg-slate-50">
-            <input type="radio" name="payment-method" value="cod" checked class="accent-teal-700" />
-            <div>
-              <div class="text-sm font-bold">💵 الدفع عند الاستلام</div>
-              <div class="text-[11px] text-slate-500">ادفع نقداً للمندوب عند استلام الطلب</div>
-            </div>
-          </label>
+          
 
           <label class="flex items-center gap-2.5 p-3 border border-slate-200 rounded-xl cursor-pointer hover:bg-slate-50">
-            <input type="radio" name="payment-method" value="wallet" class="accent-teal-700" />
+            <input type="radio" name="payment-method" value="wallet" checked class="accent-teal-700" />
             <div>
               <div class="text-sm font-bold">📱 تحويل عبر المحافظ المحلية / الكريمي</div>
               <div class="text-[11px] text-slate-500">حوّل المبلغ وأرفق صورة الإيصال في واتساب</div>
@@ -243,7 +237,7 @@
         </div>
 
         <!-- Wallet Details Box -->
-        <div id="wallet-details-box" class="hidden bg-teal-50/60 border border-teal-200 rounded-xl p-3 space-y-2.5">
+        <div id="wallet-details-box" class="bg-teal-50/60 border border-teal-200 rounded-xl p-3 space-y-2.5">
           <div>
             <label for="wallet-select" class="text-xs font-bold text-slate-700 block mb-1">اختر المحفظة أو البنك:</label>
             <select id="wallet-select" class="w-full bg-white border border-teal-300 rounded-lg px-3 py-2 text-sm outline-none focus:border-teal-700"></select>
@@ -414,93 +408,19 @@
 
     const CATEGORIES = [
       { id: 'all', name: 'الكل', icon: '🛍️' },
-      { id: 'skincare', name: 'العناية بالبشرة والجلد', icon: '✨' },
-      { id: 'haircare', name: 'العناية بالشعر', icon: '💆' },
-      { id: 'clothing', name: 'الملابس', icon: '👕' },
-      { id: 'home', name: 'أدوات المنزل', icon: '🏠' }
+      { id: 'food', name: 'مطاعم', icon: '🍽️' },
+      { id: 'social', name: 'تواصل اجتماعي', icon: '📱' },
+      { id: 'plan', name: 'تخطيط', icon: '🗓️' }
     ];
 
     const DEFAULT_PRODUCTS = [
-      {
-        id: 'p1',
-        name: 'سيروم فيتامين C لإشراقة البشرة',
-        category: 'skincare',
-        price: 4500,
-        oldPrice: 5500,
-        emoji: '🧴',
-        bg: 'from-amber-100 to-orange-50',
-        desc: 'يساعد على توحيد مظهر البشرة ومنحها إشراقة يومية لطيفة.'
-      },
-      {
-        id: 'p2',
-        name: 'غسول وجه لطيف للبشرة المختلطة',
-        category: 'skincare',
-        price: 3200,
-        oldPrice: 0,
-        emoji: '🫧',
-        bg: 'from-sky-100 to-cyan-50',
-        desc: 'ينظف المسام بلطف دون جفاف، مناسب للروتين الصباحي والمسائي.'
-      },
-      {
-        id: 'p3',
-        name: 'زيت أرغان طبيعي للشعر',
-        category: 'haircare',
-        price: 4800,
-        oldPrice: 5800,
-        emoji: '🌿',
-        bg: 'from-emerald-100 to-lime-50',
-        desc: 'يدعم ترطيب ولمعان الشعر ويقلل من الهيشان والتقصف.'
-      },
-      {
-        id: 'p4',
-        name: 'شامبو مقوٍ خالٍ من السلفات',
-        category: 'haircare',
-        price: 3900,
-        oldPrice: 0,
-        emoji: '💆',
-        bg: 'from-teal-100 to-emerald-50',
-        desc: 'مناسب للاستخدام المنتظم وللشعر الجاف أو المصبوغ.'
-      },
-      {
-        id: 'p5',
-        name: 'قميص قطني كاجوال مريح',
-        category: 'clothing',
-        price: 6500,
-        oldPrice: 7900,
-        emoji: '👕',
-        bg: 'from-indigo-100 to-slate-100',
-        desc: 'خامة قطنية ناعمة ومريحة بتصميم عملي للإطلالات اليومية.'
-      },
-      {
-        id: 'p6',
-        name: 'طقم رياضي خفيف للصيف',
-        category: 'clothing',
-        price: 9200,
-        oldPrice: 0,
-        emoji: '🧥',
-        bg: 'from-slate-200 to-zinc-100',
-        desc: 'مناسب للمشي واللبس المنزلي، عملي وسهل الغسيل.'
-      },
-      {
-        id: 'p7',
-        name: 'منظم أدوات مطبخ متعدد الطبقات',
-        category: 'home',
-        price: 7500,
-        oldPrice: 9000,
-        emoji: '🧺',
-        bg: 'from-rose-100 to-orange-50',
-        desc: 'يوفر مساحة ويساعد على ترتيب المطبخ بسهولة وأناقة.'
-      },
-      {
-        id: 'p8',
-        name: 'مجموعة حافظات طعام محكمة الإغلاق',
-        category: 'home',
-        price: 5400,
-        oldPrice: 0,
-        emoji: '🫙',
-        bg: 'from-violet-100 to-purple-50',
-        desc: 'تحافظ على نضارة الطعام وتمنع التسرب داخل الثلاجة.'
-      }
+      { id: 't1', name: 'قالب منيو المطعم', category: 'food', price: 3000, oldPrice: 0, emoji: '🍽️', bg: 'from-indigo-100 to-slate-100', desc: 'قائمة طعام أنيقة بحجم A4، تعدّل أصنافها وأسعارها في Canva.' },
+      { id: 't2', name: 'قالب بطاقة الولاء', category: 'food', price: 1500, oldPrice: 0, emoji: '💳', bg: 'from-rose-100 to-orange-50', desc: 'بطاقة أختام تشجع زبون المقهى أو المطعم على العودة.' },
+      { id: 't3', name: 'قالب عرض نهاية الأسبوع', category: 'social', price: 2000, oldPrice: 0, emoji: '🏷️', bg: 'from-amber-100 to-orange-50', desc: 'منشور إنستغرام مربع للخصومات والعروض.' },
+      { id: 't4', name: 'قالب «نبحث عن موظف»', category: 'social', price: 1500, oldPrice: 0, emoji: '👥', bg: 'from-violet-100 to-purple-50', desc: 'منشور توظيف واضح للمحلات والمطاعم.' },
+      { id: 't5', name: 'قالب ستوري «وصل حديثاً»', category: 'social', price: 2000, oldPrice: 0, emoji: '📱', bg: 'from-teal-100 to-emerald-50', desc: 'ستوري رأسي للمنتجات والأطباق الجديدة.' },
+      { id: 't6', name: 'قالب خطة المحتوى الأسبوعية', category: 'plan', price: 2500, oldPrice: 0, emoji: '🗓️', bg: 'from-sky-100 to-cyan-50', desc: 'جدول سبعة أيام لترتيب أفكار منشوراتك ومواعيدها.' },
+      { id: 't7', name: 'قالب قائمة أسعار الصالون', category: 'plan', price: 2500, oldPrice: 0, emoji: '💈', bg: 'from-slate-200 to-zinc-100', desc: 'قائمة خدمات وأسعار بسيطة لصالونات التجميل والحلاقة.' }
     ];
 
     const DEFAULT_SETTINGS = {
@@ -529,7 +449,7 @@
         if (raw) {
           const parsed = JSON.parse(raw);
           return {
-            products: Array.isArray(parsed.products) ? parsed.products : clone(DEFAULT_PRODUCTS),
+            products: Array.isArray(parsed.products) && parsed.pv === 3 ? parsed.products : clone(DEFAULT_PRODUCTS),
             settings: parsed.settings ? Object.assign(clone(DEFAULT_SETTINGS), parsed.settings) : clone(DEFAULT_SETTINGS),
             cart: parsed.cart && typeof parsed.cart === 'object' ? parsed.cart : {},
             appliedCoupon: parsed.appliedCoupon || null
@@ -547,6 +467,7 @@
     function saveState() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          pv: 3,
           products: state.products,
           settings: state.settings,
           cart: state.cart,
@@ -1156,7 +1077,7 @@
       if (/دفع|محفظ|جيب|كريمي|جوالي|فلوسك|كاش|حساب|استلام|تحويل/.test(q)) {
         const jaib = state.settings.wallets.find(w => w.id === 'jaib') || state.settings.wallets[0];
         const jaibLine = jaib ? `<div>• <strong>${escapeHtml(jaib.label)}:</strong> <span dir="ltr">${escapeHtml(jaib.number)}</span></div>` : '';
-        return `<div>نوفر طريقتين للدفع:</div><div>• <strong>الدفع عند الاستلام</strong> نقداً عند وصول الطلب.</div>${jaibLine}<div>• بالإضافة إلى الكريمي، جوالي، فلوسك، كاش، وون كاش. عند إتمام الطلب من السلة سيظهر لك الرقم مع زر نسخ مباشر.</div>`;
+        return `<div>طرق الدفع:</div>${jaibLine}<div>• بالإضافة إلى الكريمي، جوالي، فلوسك، كاش، وون كاش. عند إتمام الطلب من السلة سيظهر لك الرقم مع زر نسخ مباشر.</div>`;
       }
 
       if (/خصم|كود|كوبون|تخفيض|عرض/.test(q)) {
