@@ -102,6 +102,23 @@
   menu.onclick = () => { side.style.display = 'block'; };
   document.querySelector('header > div > div').prepend(menu);
 
+  // إخفاء زر الإدارة: اضغط مطولاً 3 ثوانٍ على مربع حرف N لإظهاره أو إخفائه
+  const admin = document.getElementById('toggle-edit-btn');
+  admin.style.display = 'none';
+  const logo = document.querySelector('header .bg-gradient-to-br');
+  logo.style.cssText = 'user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none';
+  let hold;
+  logo.addEventListener('pointerdown', () => {
+    hold = setTimeout(() => {
+      const show = admin.style.display === 'none';
+      if (!show && editMode) admin.click();
+      admin.style.display = show ? '' : 'none';
+      showToast(show ? 'ظهر زر الإدارة' : 'أُخفي زر الإدارة');
+    }, 3000);
+  });
+  ['pointerup', 'pointerleave', 'pointercancel'].forEach(n => logo.addEventListener(n, () => clearTimeout(hold)));
+  logo.addEventListener('contextmenu', e => e.preventDefault());
+
   document.title = 'متجر Nexo';
   document.querySelector('main h2').textContent = 'ملابس وتجميل وإكسسوارات وقوالب';
   document.querySelector('main > section p').textContent = 'اختر ما تحتاجه، وادفع عبر محفظتك، ونؤكد طلبك على واتساب.';
