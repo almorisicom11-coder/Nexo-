@@ -1,5 +1,6 @@
 (function () {
   CATEGORIES.splice(1, 0,
+    { id: 'tpl', name: 'قوالب عربي + English', icon: '📄' },
     { id: 'clothes', name: 'الملابس', icon: '👕' },
     { id: 'beauty', name: 'أدوات التجميل', icon: '💄' },
     { id: 'acc', name: 'إكسسوارات', icon: '⌚' });
@@ -15,14 +16,32 @@
     ['acc', '🎧', 'سماعة لاسلكية', 6000], ['acc', '🔋', 'شاحن متنقل', 7000],
     ['acc', '⌚', 'ساعة ذكية', 10000], ['acc', '📱', 'غطاء حماية للجوال', 1500]
   ].map((a, i) => ({ id: 'x' + i, category: a[0], emoji: a[1], name: a[2], price: a[3], oldPrice: 0, desc: '', image: '', bg: 'from-slate-100 to-teal-50' }));
-  DEFAULT_PRODUCTS.push(...extra);
-  try {
-    if (!localStorage.getItem('nexo_extra_v1')) {
-      state.products.push(...extra.filter(x => !state.products.some(p => p.id === x.id)));
-      saveState();
-      localStorage.setItem('nexo_extra_v1', '1');
-    }
-  } catch (e) { state.products.push(...extra); }
+
+  // قوالب ثنائية اللغة (هنا معاينة فقط، ملفات البيع لا ترفع إلى المستودع)
+  const preview = (color, ar, en) => 'data:image/svg+xml,' + encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 260"><rect width="200" height="260" fill="#fff"/><rect width="200" height="84" fill="' + color + '"/>' +
+    '<g fill="#fff" font-family="Arial" font-weight="bold" text-anchor="middle"><text x="100" y="40" font-size="20">' + ar + '</text><text x="100" y="64" font-size="14">' + en + '</text></g>' +
+    [105, 130, 155, 180, 205, 230].map((y, i) => '<rect x="20" y="' + y + '" width="' + (i % 2 ? 130 : 160) + '" height="10" rx="3" fill="' + color + '" opacity=".22"/>').join('') + '</svg>');
+  const templates = [
+    ['menu', 'قالب منيو مطعم', 'Restaurant Menu', 3000, 6, '#5B1F24'],
+    ['cv', 'قالب سيرة ذاتية', 'Resume / CV', 2500, 5, '#14302C'],
+    ['invoice', 'قالب فاتورة', 'Invoice', 2000, 4, '#1F6F78'],
+    ['sale', 'قالب منشور خصم', 'Sale Post', 2000, 4, '#1B1B1B'],
+    ['planner', 'قالب مخطط أسبوعي', 'Weekly Planner', 1500, 3, '#3D5A80']
+  ].map(a => ({ id: 'tpl-' + a[0], category: 'tpl', emoji: '📄', name: a[1] + ' | ' + a[2], price: a[3], oldPrice: 0, desc: 'عربي وإنجليزي، ملف PowerPoint قابل للتعديل. Arabic & English, editable. ≈ $' + a[4], image: preview(a[5], a[1], a[2]), bg: '' }));
+
+  const added = [...extra, ...templates];
+  DEFAULT_PRODUCTS.push(...added);
+  [['nexo_extra_v1', extra], ['nexo_tpl_v1', templates]].forEach(([flag, list]) => {
+    const add = () => state.products.push(...list.filter(x => !state.products.some(p => p.id === x.id)));
+    try {
+      if (!localStorage.getItem(flag)) {
+        add();
+        saveState();
+        localStorage.setItem(flag, '1');
+      }
+    } catch (e) { add(); }
+  });
 
   document.head.insertAdjacentHTML('beforeend', `<style>
   #nx-side{position:fixed;top:0;bottom:0;right:0;width:min(280px,80%);background:#fff;z-index:60;padding:16px;overflow:auto;box-shadow:-8px 0 30px #0003;display:none}
