@@ -1,0 +1,112 @@
+(function () {
+  CATEGORIES.splice(1, 0,
+    { id: 'clothes', name: 'الملابس', icon: '👕' },
+    { id: 'beauty', name: 'أدوات التجميل', icon: '💄' },
+    { id: 'acc', name: 'إكسسوارات', icon: '⌚' });
+
+  // منتجات أمثلة: عدّل الأسماء والأسعار بما تبيعه فعلاً
+  const extra = [
+    ['clothes', '👕', 'تيشيرت قطني', 4000], ['clothes', '🧥', 'هودي شتوي', 9000],
+    ['clothes', '👔', 'قميص رسمي', 7000], ['clothes', '🧕', 'عباية عملية', 12000],
+    ['clothes', '👖', 'بنطال جينز', 8000],
+    ['beauty', '💄', 'أحمر شفاه وخدود', 2500], ['beauty', '🧴', 'واقي شمس', 5000],
+    ['beauty', '💧', 'سيروم للوجه', 6000], ['beauty', '🖌️', 'طقم فرش مكياج', 4500],
+    ['beauty', '🌸', 'عطر نسائي', 8000],
+    ['acc', '🎧', 'سماعة لاسلكية', 6000], ['acc', '🔋', 'شاحن متنقل', 7000],
+    ['acc', '⌚', 'ساعة ذكية', 10000], ['acc', '📱', 'غطاء حماية للجوال', 1500]
+  ].map((a, i) => ({ id: 'x' + i, category: a[0], emoji: a[1], name: a[2], price: a[3], oldPrice: 0, desc: '', image: '', bg: 'from-slate-100 to-teal-50' }));
+  DEFAULT_PRODUCTS.push(...extra);
+  try {
+    if (!localStorage.getItem('nexo_extra_v1')) {
+      state.products.push(...extra.filter(x => !state.products.some(p => p.id === x.id)));
+      saveState();
+      localStorage.setItem('nexo_extra_v1', '1');
+    }
+  } catch (e) { state.products.push(...extra); }
+
+  document.head.insertAdjacentHTML('beforeend', `<style>
+  #nx-side{position:fixed;top:0;bottom:0;right:0;width:min(280px,80%);background:#fff;z-index:60;padding:16px;overflow:auto;box-shadow:-8px 0 30px #0003;display:none}
+  #nx-side button{display:block;width:100%;text-align:right;padding:13px 4px;border-bottom:1px solid #eee;font-weight:700}
+  #nx-rail{display:flex;justify-content:center;height:190px;border-top:6px solid #777;border-radius:4px;perspective:900px}
+  #nx-rail button{flex:1;min-width:0;display:flex;justify-content:center;transition:flex-grow .4s}
+  #nx-rail span{flex:none;width:110px;height:150px;margin-top:12px;background:#fff;border-radius:40px 40px 14px 14px;box-shadow:0 8px 20px #0002;display:flex;align-items:center;justify-content:center;font-size:64px;transform:rotateY(74deg);transition:transform .4s}
+  #nx-rail .on{flex-grow:4;z-index:2}#nx-rail .on span{transform:none}
+  </style>`);
+
+  // علّاقة الملابس
+  const sec = document.createElement('section');
+  sec.innerHTML = '<div id="nx-rail"></div><p id="nx-cap" class="text-center font-bold text-sm"></p>';
+  document.querySelector('main > section').after(sec);
+  const rail = sec.firstChild;
+  extra.filter(x => x.category === 'clothes').forEach((x, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.setAttribute('aria-label', x.name);
+    b.innerHTML = '<span>' + x.emoji + '</span>';
+    const pick = () => {
+      [...rail.children].forEach(c => c.classList.toggle('on', c === b));
+      const p = state.products.find(p => p.id === x.id) || x;
+      const cap = document.getElementById('nx-cap');
+      cap.innerHTML = escapeHtml(p.name) + ' · ' + formatPrice(p.price) + ' <button type="button" class="underline text-teal-700">أضف للسلة</button>';
+      cap.querySelector('button').onclick = () => addToCart(x.id);
+    };
+    b.onclick = b.onpointerenter = pick;
+    rail.appendChild(b);
+    if (i === 0) pick();
+  });
+
+  // ترتيب المنتجات في مجموعات
+  const base = renderProducts;
+  renderProducts = function () {
+    base();
+    if (activeCategory !== 'all' || sortBy !== 'featured' || searchQuery.trim()) return;
+    const grid = document.getElementById('products-grid');
+    const cards = [...grid.children];
+    CATEGORIES.slice(1).forEach(c => {
+      const mine = cards.filter(card => {
+        const id = card.querySelector('[data-add]').dataset.add;
+        return state.products.find(p => p.id === id).category === c.id;
+      });
+      if (!mine.length) return;
+      const h = document.createElement('h2');
+      h.className = 'col-span-full font-extrabold text-lg pt-3';
+      h.textContent = c.icon + ' ' + c.name;
+      grid.append(h, ...mine);
+    });
+  };
+
+  // القائمة الجانبية
+  const side = document.createElement('aside');
+  side.id = 'nx-side';
+  document.body.appendChild(side);
+  const link = (text, fn) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = text;
+    b.onclick = () => { side.style.display = 'none'; fn(); };
+    side.appendChild(b);
+  };
+  link('✕ إغلاق', () => {});
+  CATEGORIES.forEach(c => link(c.icon + ' ' + c.name, () => {
+    activeCategory = c.id;
+    renderCategories();
+    renderProducts();
+    document.getElementById('category-tabs').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }));
+  link('🛒 السلة', openCart);
+  const menu = document.createElement('button');
+  menu.type = 'button';
+  menu.textContent = '☰';
+  menu.setAttribute('aria-label', 'القائمة');
+  menu.className = 'text-2xl px-1';
+  menu.onclick = () => { side.style.display = 'block'; };
+  document.querySelector('header > div > div').prepend(menu);
+
+  document.title = 'متجر Nexo';
+  document.querySelector('main h2').textContent = 'ملابس وتجميل وإكسسوارات وقوالب';
+  document.querySelector('main > section p').textContent = 'اختر ما تحتاجه، وادفع عبر محفظتك، ونؤكد طلبك على واتساب.';
+  document.getElementById('co-city').placeholder = 'المدينة والعنوان (للمنتجات التي تُشحن)';
+  renderCategories();
+  renderProducts();
+  updateCartUI();
+})();
