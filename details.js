@@ -31,9 +31,17 @@
     return { count, items, subtotal, pct, discount, total: Math.max(0, subtotal - discount) };
   };
 
+  document.head.insertAdjacentHTML('beforeend', `<style>
+  #nx-view{position:fixed;inset:0;z-index:45;background:rgba(15,23,42,.65);display:none;align-items:center;justify-content:center;padding:14px}
+  #nx-card{background:#fff;border-radius:22px;width:100%;max-width:440px;max-height:92vh;overflow:auto;animation:nx-zoom .28s ease-out}
+  @keyframes nx-zoom{from{transform:scale(.5);opacity:0}to{transform:scale(1);opacity:1}}
+  #products-grid article{cursor:pointer}
+  </style>`);
   const box = document.createElement('div');
-  box.style.cssText = 'position:fixed;inset:0;z-index:45;background:#fff;overflow:auto;display:none';
+  box.id = 'nx-view';
   document.body.appendChild(box);
+  const close = () => { box.style.display = 'none'; };
+  box.onclick = e => { if (e.target === box) close(); };
 
   function open(p) {
     const photos = PHOTOS[p.id] || (p.image ? [p.image] : []);
@@ -42,18 +50,19 @@
     let qty = 1;
     const main = src => src
       ? '<img src="' + src + '" alt="" class="w-full h-full object-contain">'
-      : '<span style="font-size:120px">' + escapeHtml(p.emoji || '🛍️') + '</span>';
+      : '<span style="font-size:130px">' + escapeHtml(p.emoji || '🛍️') + '</span>';
 
-    box.innerHTML = '<div class="max-w-lg mx-auto p-4 space-y-4">' +
-      '<button type="button" data-close class="font-bold text-sm">→ رجوع</button>' +
-      '<div data-main class="h-80 rounded-2xl bg-slate-100 flex items-center justify-center overflow-hidden">' + main(photos[0]) + '</div>' +
+    box.innerHTML = '<div id="nx-card">' +
+      '<div class="sticky top-0 z-10 bg-white px-4 py-2 border-b"><button type="button" data-close aria-label="رجوع" class="font-bold text-lg">➜ رجوع</button></div>' +
+      '<div class="p-4 space-y-4">' +
+      '<div data-main class="h-72 rounded-2xl bg-slate-100 flex items-center justify-center overflow-hidden">' + main(photos[0]) + '</div>' +
       '<div data-thumbs class="flex gap-2 overflow-x-auto">' + (photos.length > 1 ? photos.map(s => '<img src="' + s + '" alt="" class="w-16 h-16 object-cover rounded-lg border">').join('') : '') + '</div>' +
       '<h2 class="text-xl font-extrabold">' + escapeHtml(p.name) + '</h2>' +
       '<p class="text-2xl font-extrabold text-teal-800">' + formatPrice(p.price) + '</p>' +
       '<p class="text-sm text-slate-600">' + escapeHtml(p.desc || '') + '</p>' +
       '<div data-opts class="space-y-3"></div>' +
       '<div class="flex items-center gap-4"><b class="text-sm">الكمية</b><button type="button" data-q="-1" class="w-9 h-9 rounded-lg bg-slate-100 font-bold">−</button><b data-n>1</b><button type="button" data-q="1" class="w-9 h-9 rounded-lg bg-slate-100 font-bold">+</button></div>' +
-      '<button type="button" data-buy class="w-full py-3 rounded-full bg-slate-900 text-white font-bold">أضف إلى السلة</button></div>';
+      '<button type="button" data-buy class="w-full py-3 rounded-full bg-slate-900 text-white font-bold">أضف إلى السلة</button></div></div>';
 
     Object.entries(opts).forEach(([title, values]) => {
       const colors = !Array.isArray(values);
@@ -85,7 +94,7 @@
         box.querySelector('[data-n]').textContent = qty;
       };
     });
-    box.querySelector('[data-close]').onclick = () => { box.style.display = 'none'; };
+    box.querySelector('[data-close]').onclick = close;
     box.querySelector('[data-buy]').onclick = () => {
       const opt = Object.values(chosen).join('، ');
       const key = opt ? p.id + '::' + opt : p.id;
@@ -93,13 +102,13 @@
       saveState();
       updateCartUI();
       showToast('تمت إضافة المنتج إلى السلة');
-      box.style.display = 'none';
+      close();
     };
-    box.style.display = 'block';
-    box.scrollTop = 0;
+    box.style.display = 'flex';
+    box.firstChild.scrollTop = 0;
   }
 
-  // لمس بطاقة المنتج أو زرها يفتح التفاصيل لاختيار اللون والمقاس
+  // لمس بطاقة المنتج أو زرها يفتح التفاصيل
   document.getElementById('products-grid').addEventListener('click', e => {
     const card = e.target.closest('article');
     if (!card || e.target.closest('[data-edit],[data-del]')) return;
