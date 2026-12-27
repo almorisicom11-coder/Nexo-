@@ -1,34 +1,35 @@
 (function () {
   CATEGORIES.splice(1, 0,
-    { id: 'tpl', name: 'قوالب عربي + English', icon: '📄' },
-    { id: 'clothes', name: 'الملابس', icon: '👕' },
-    { id: 'beauty', name: 'أدوات التجميل', icon: '💄' },
-    { id: 'acc', name: 'إكسسوارات', icon: '⌚' });
+    { id: 'tpl', name: 'قوالب عربي + English' },
+    { id: 'clothes', name: 'الملابس' },
+    { id: 'beauty', name: 'أدوات التجميل' },
+    { id: 'acc', name: 'إكسسوارات' });
+  CATEGORIES.forEach(c => { c.icon = ''; });
 
   // منتجات أمثلة: عدّل الأسماء والأسعار بما تبيعه فعلاً
   const extra = [
-    ['clothes', '👕', 'تيشيرت قطني', 4000], ['clothes', '🧥', 'هودي شتوي', 9000],
-    ['clothes', '👔', 'قميص رسمي', 7000], ['clothes', '🧕', 'عباية عملية', 12000],
-    ['clothes', '👖', 'بنطال جينز', 8000],
-    ['beauty', '💄', 'أحمر شفاه وخدود', 2500], ['beauty', '🧴', 'واقي شمس', 5000],
-    ['beauty', '💧', 'سيروم للوجه', 6000], ['beauty', '🖌️', 'طقم فرش مكياج', 4500],
-    ['beauty', '🌸', 'عطر نسائي', 8000],
-    ['acc', '🎧', 'سماعة لاسلكية', 6000], ['acc', '🔋', 'شاحن متنقل', 7000],
-    ['acc', '⌚', 'ساعة ذكية', 10000], ['acc', '📱', 'غطاء حماية للجوال', 1500]
-  ].map((a, i) => ({ id: 'x' + i, category: a[0], emoji: a[1], name: a[2], price: a[3], oldPrice: 0, desc: '', image: '', bg: 'from-slate-100 to-teal-50' }));
+    ['clothes', 'تيشيرت قطني', 4000], ['clothes', 'هودي شتوي', 9000],
+    ['clothes', 'قميص رسمي', 7000], ['clothes', 'عباية عملية', 12000],
+    ['clothes', 'بنطال جينز', 8000],
+    ['beauty', 'أحمر شفاه وخدود', 2500], ['beauty', 'واقي شمس', 5000],
+    ['beauty', 'سيروم للوجه', 6000], ['beauty', 'طقم فرش مكياج', 4500],
+    ['beauty', 'عطر نسائي', 8000],
+    ['acc', 'سماعة لاسلكية', 6000], ['acc', 'شاحن متنقل', 7000],
+    ['acc', 'ساعة ذكية', 10000], ['acc', 'غطاء حماية للجوال', 1500]
+  ].map((a, i) => ({ id: 'x' + i, category: a[0], emoji: '', name: a[1], price: a[2], oldPrice: 0, desc: '', image: '', bg: 'from-slate-100 to-teal-50' }));
 
   // قوالب ثنائية اللغة (هنا معاينة فقط، ملفات البيع لا ترفع إلى المستودع)
-  const preview = (color, ar, en) => 'data:image/svg+xml,' + encodeURIComponent(
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 260"><rect width="200" height="260" fill="#fff"/><rect width="200" height="84" fill="' + color + '"/>' +
+  const svg = body => 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 260">' + body + '</svg>');
+  const preview = (color, ar, en) => svg('<rect width="200" height="260" fill="#fff"/><rect width="200" height="84" fill="' + color + '"/>' +
     '<g fill="#fff" font-family="Arial" font-weight="bold" text-anchor="middle"><text x="100" y="40" font-size="20">' + ar + '</text><text x="100" y="64" font-size="14">' + en + '</text></g>' +
-    [105, 130, 155, 180, 205, 230].map((y, i) => '<rect x="20" y="' + y + '" width="' + (i % 2 ? 130 : 160) + '" height="10" rx="3" fill="' + color + '" opacity=".22"/>').join('') + '</svg>');
+    [105, 130, 155, 180, 205, 230].map((y, i) => '<rect x="20" y="' + y + '" width="' + (i % 2 ? 130 : 160) + '" height="10" rx="3" fill="' + color + '" opacity=".22"/>').join(''));
   const templates = [
     ['menu', 'قالب منيو مطعم', 'Restaurant Menu', 3000, 6, '#5B1F24'],
     ['cv', 'قالب سيرة ذاتية', 'Resume / CV', 2500, 5, '#14302C'],
     ['invoice', 'قالب فاتورة', 'Invoice', 2000, 4, '#1F6F78'],
     ['sale', 'قالب منشور خصم', 'Sale Post', 2000, 4, '#1B1B1B'],
     ['planner', 'قالب مخطط أسبوعي', 'Weekly Planner', 1500, 3, '#3D5A80']
-  ].map(a => ({ id: 'tpl-' + a[0], category: 'tpl', emoji: '📄', name: a[1] + ' | ' + a[2], price: a[3], oldPrice: 0, desc: 'عربي وإنجليزي، ملف PowerPoint قابل للتعديل. Arabic & English, editable. ≈ $' + a[4], image: preview(a[5], a[1], a[2]), bg: '' }));
+  ].map(a => ({ id: 'tpl-' + a[0], category: 'tpl', emoji: '', name: a[1] + ' | ' + a[2], price: a[3], oldPrice: 0, desc: 'عربي وإنجليزي، ملف PowerPoint قابل للتعديل. Arabic & English, editable. ≈ $' + a[4], image: preview(a[5], a[1], a[2]), bg: '' }));
 
   const added = [...extra, ...templates];
   DEFAULT_PRODUCTS.push(...added);
@@ -43,12 +44,16 @@
     } catch (e) { add(); }
   });
 
+  // صورة مؤقتة باسم المنتج إلى أن تُرفع صورته الحقيقية
+  const placeholder = name => svg('<rect width="200" height="260" fill="#eef1f4"/><text x="100" y="128" font-family="Arial" font-size="18" font-weight="bold" fill="#334155" text-anchor="middle">' + escapeHtml(name) + '</text><text x="100" y="156" font-family="Arial" font-size="12" fill="#94a3b8" text-anchor="middle">الصورة قريباً</text>');
+  [...DEFAULT_PRODUCTS, ...state.products].forEach(p => { if (!p.image) p.image = placeholder(p.name); });
+
   document.head.insertAdjacentHTML('beforeend', `<style>
   #nx-side{position:fixed;top:0;bottom:0;right:0;width:min(280px,80%);background:#fff;z-index:60;padding:16px;overflow:auto;box-shadow:-8px 0 30px #0003;display:none}
   #nx-side button{display:block;width:100%;text-align:right;padding:13px 4px;border-bottom:1px solid #eee;font-weight:700}
   #nx-rail{display:flex;justify-content:center;height:190px;border-top:6px solid #777;border-radius:4px;perspective:900px}
   #nx-rail button{flex:1;min-width:0;display:flex;justify-content:center;transition:flex-grow .4s}
-  #nx-rail span{flex:none;width:110px;height:150px;margin-top:12px;background:#fff;border-radius:40px 40px 14px 14px;box-shadow:0 8px 20px #0002;display:flex;align-items:center;justify-content:center;font-size:64px;transform:rotateY(74deg);transition:transform .4s}
+  #nx-rail span{flex:none;width:110px;height:150px;margin-top:12px;background:#fff;border-radius:40px 40px 14px 14px;box-shadow:0 8px 20px #0002;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px;font-size:14px;font-weight:700;transform:rotateY(74deg);transition:transform .4s}
   #nx-rail .on{flex-grow:4;z-index:2}#nx-rail .on span{transform:none}
   </style>`);
 
@@ -61,7 +66,7 @@
     const b = document.createElement('button');
     b.type = 'button';
     b.setAttribute('aria-label', x.name);
-    b.innerHTML = '<span>' + x.emoji + '</span>';
+    b.innerHTML = '<span>' + escapeHtml(x.name) + '</span>';
     const pick = () => {
       [...rail.children].forEach(c => c.classList.toggle('on', c === b));
       const p = state.products.find(p => p.id === x.id) || x;
@@ -89,7 +94,7 @@
       if (!mine.length) return;
       const h = document.createElement('h2');
       h.className = 'col-span-full font-extrabold text-lg pt-3';
-      h.textContent = c.icon + ' ' + c.name;
+      h.textContent = c.name;
       grid.append(h, ...mine);
     });
   };
@@ -106,13 +111,13 @@
     side.appendChild(b);
   };
   link('✕ إغلاق', () => {});
-  CATEGORIES.forEach(c => link(c.icon + ' ' + c.name, () => {
+  CATEGORIES.forEach(c => link(c.name, () => {
     activeCategory = c.id;
     renderCategories();
     renderProducts();
     document.getElementById('category-tabs').scrollIntoView({ behavior: 'smooth', block: 'center' });
   }));
-  link('🛒 السلة', openCart);
+  link('السلة', openCart);
   const menu = document.createElement('button');
   menu.type = 'button';
   menu.textContent = '☰';
