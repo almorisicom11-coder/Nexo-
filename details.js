@@ -140,5 +140,33 @@
     if (p) open(p);
   }, true);
 
+  // إرسال نسخة من كل طلب إلى البريد (خدمة FormSubmit، تحتاج تفعيل الرابط الذي يصل أول مرة)
+  const note = document.createElement('p');
+  note.className = 'text-xs font-semibold text-slate-600';
+  document.getElementById('order-summary-text').before(note);
+  let lastSent = '';
+  document.getElementById('checkout-form').addEventListener('submit', () => {
+    const email = state.settings.email;
+    const summary = document.getElementById('order-summary-text').textContent;
+    if (!email || !getCartStats().items.length || summary === lastSent) return;
+    lastSent = summary;
+    const failed = () => {
+      lastSent = '';
+      note.textContent = 'لم يصل الطلب إلى البريد، أرسله عبر واتساب.';
+    };
+    note.textContent = 'جارٍ إرسال الطلب إلى البريد...';
+    fetch('https://formsubmit.co/ajax/' + encodeURIComponent(email), {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({ _subject: 'طلب جديد من متجر Nexo', 'الطلب': summary })
+    })
+      .then(r => r.json())
+      .then(d => {
+        if (String(d.success) !== 'true') return failed();
+        note.textContent = 'وصلت نسخة من طلبك إلى بريد المتجر ✅';
+      })
+      .catch(failed);
+  });
+
   updateCartUI();
 })();
