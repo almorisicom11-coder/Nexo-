@@ -151,3 +151,6 @@
   renderProducts();
   updateCartUI();
 })();
+
+// مؤثرات الواجهة (Swiper وGSAP) في ملف pro.js
+document.body.appendChild(Object.assign(document.createElement('script'), { src: 'pro.js' }));
