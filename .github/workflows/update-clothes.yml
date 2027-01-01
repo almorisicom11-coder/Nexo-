@@ -1,0 +1,43 @@
+name: update-clothes
+on:
+  push:
+    paths: ['.github/workflows/update-clothes.yml']
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replace sample clothes
+        run: |
+          python3 - <<'EOF'
+          import re
+          s = open('extra.js', encoding='utf-8').read()
+          items = "\n    ".join([
+              "['clothes', 'تيشيرت رجالي lululemon أسود — $102', 0],",
+              "['clothes', 'فستان ميدي Wren كحلي — $99', 0],",
+              "['clothes', 'فستان ماكسي superdown Amai أسود — $97', 0],",
+              "['clothes', 'توب superdown Frasier أبيض — $102', 0],",
+          ])
+          s, n = re.subn(r"\['clothes', 'تيشيرت قطني'.*?\['clothes', 'بنطال جينز', 8000\],", lambda m: items, s, flags=re.S)
+          assert n == 1, 'clothes block not found'
+          swaps = [
+              ("nexo_extra_v2", "nexo_extra_v3"),
+              ("' · ' + formatPrice(p.price) + '", "(p.price > 0 ? ' · ' + formatPrice(p.price) : '') + '"),
+              ("textContent = 'السعر عبر واتساب';", r"textContent = (p.name.match(/\$\d+/) || ['السعر عبر واتساب'])[0];"),
+              ("'اسأل عن السعر'", "'اطلب عبر واتساب'"),
+              ("'كم سعر: '", "'أريد طلب: '"),
+          ]
+          for old, new in swaps:
+              assert old in s, old
+              s = s.replace(old, new)
+          open('extra.js', 'w', encoding='utf-8').write(s)
+          EOF
+          node --check extra.js
+      - name: Commit
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git commit -am "Add priced clothing products"
+          git push
