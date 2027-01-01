@@ -11,9 +11,9 @@
     ['clothes', 'تيشيرت قطني', 4000], ['clothes', 'هودي شتوي', 9000],
     ['clothes', 'قميص رسمي', 7000], ['clothes', 'عباية عملية', 12000],
     ['clothes', 'بنطال جينز', 8000],
-    ['beauty', 'أحمر شفاه وخدود', 2500], ['beauty', 'واقي شمس', 5000],
-    ['beauty', 'سيروم للوجه', 6000], ['beauty', 'طقم فرش مكياج', 4500],
-    ['beauty', 'عطر نسائي', 8000],
+    ['beauty', 'ماسك Mamaearth ببذور الكتان لإصلاح الشعر', 0],
+    ['beauty', 'شامبو L’Oreal Paris Hyaluron Pure 340 مل', 0],
+    ['beauty', 'سيروم الشعر Pilgrim ريدنسيل وأناجين 100 مل', 0],
     ['acc', 'سماعة لاسلكية', 6000], ['acc', 'شاحن متنقل', 7000],
     ['acc', 'ساعة ذكية', 10000], ['acc', 'غطاء حماية للجوال', 1500]
   ].map((a, i) => ({ id: 'x' + i, category: a[0], emoji: '', name: a[1], price: a[2], oldPrice: 0, desc: '', image: '', bg: 'from-slate-100 to-teal-50' }));
@@ -33,7 +33,8 @@
 
   const added = [...extra, ...templates];
   DEFAULT_PRODUCTS.push(...added);
-  [['nexo_extra_v1', extra], ['nexo_tpl_v1', templates]].forEach(([flag, list]) => {
+  try { if (!localStorage.getItem('nexo_extra_v2')) state.products = state.products.filter(p => !/^x\d+$/.test(p.id)); } catch (e) {}
+  [['nexo_extra_v2', extra], ['nexo_tpl_v1', templates]].forEach(([flag, list]) => {
     const add = () => state.products.push(...list.filter(x => !state.products.some(p => p.id === x.id)));
     try {
       if (!localStorage.getItem(flag)) {
@@ -166,6 +167,20 @@
     intl.textContent = 'الدفع الدولي عبر Binance P2P';
     intl.nextElementSibling.textContent = 'ادفع بعملة USDT من أي دولة، ونؤكد المبلغ معك على واتساب.';
   }
+
+  const priced = renderProducts;
+  renderProducts = function () {
+    priced();
+    document.querySelectorAll('#products-grid [data-add]').forEach(b => {
+      const p = state.products.find(x => x.id === b.dataset.add);
+      if (!p || Number(p.price) > 0) return;
+      b.closest('article').querySelector('.items-baseline').textContent = 'السعر عبر واتساب';
+      const a = b.cloneNode();
+      a.textContent = 'اسأل عن السعر';
+      a.onclick = () => window.open('https://wa.me/' + state.settings.whatsapp + '?text=' + encodeURIComponent('كم سعر: ' + p.name), '_blank');
+      b.replaceWith(a);
+    });
+  };
 
   document.title = 'متجر Nexo';
   document.querySelector('main h2').textContent = 'ملابس وتجميل وإكسسوارات وقوالب';
