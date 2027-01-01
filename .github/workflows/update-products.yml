@@ -1,0 +1,53 @@
+name: update-products
+on:
+  push:
+    paths: ['.github/workflows/update-products.yml']
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replace sample beauty products
+        run: |
+          python3 - <<'EOF'
+          import re
+          s = open('extra.js', encoding='utf-8').read()
+          items = "\n    ".join([
+              "['beauty', 'ماسك Mamaearth ببذور الكتان لإصلاح الشعر', 0],",
+              "['beauty', 'شامبو L’Oreal Paris Hyaluron Pure 340 مل', 0],",
+              "['beauty', 'سيروم الشعر Pilgrim ريدنسيل وأناجين 100 مل', 0],",
+          ])
+          s, n = re.subn(r"\['beauty', 'أحمر.*?\['beauty', 'عطر نسائي', 8000\],", lambda m: items, s, flags=re.S)
+          assert n == 1, 'beauty block not found'
+          s = s.replace("'nexo_extra_v1'", "'nexo_extra_v2'")
+          s = s.replace("  [['nexo_extra_v2'", r"""  try { if (!localStorage.getItem('nexo_extra_v2')) state.products = state.products.filter(p => !/^x\d+$/.test(p.id)); } catch (e) {}
+            [['nexo_extra_v2'""")
+          ask = """  const priced = renderProducts;
+            renderProducts = function () {
+              priced();
+              document.querySelectorAll('#products-grid [data-add]').forEach(b => {
+                const p = state.products.find(x => x.id === b.dataset.add);
+                if (!p || Number(p.price) > 0) return;
+                b.closest('article').querySelector('.items-baseline').textContent = 'السعر عبر واتساب';
+                const a = b.cloneNode();
+                a.textContent = 'اسأل عن السعر';
+                a.onclick = () => window.open('https://wa.me/' + state.settings.whatsapp + '?text=' + encodeURIComponent('كم سعر: ' + p.name), '_blank');
+                b.replaceWith(a);
+              });
+            };
+
+          """
+          marker = "  document.title = 'متجر Nexo';"
+          assert marker in s, 'marker not found'
+          s = s.replace(marker, ask + marker)
+          open('extra.js', 'w', encoding='utf-8').write(s)
+          EOF
+          node --check extra.js
+      - name: Commit
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git commit -am "Replace sample beauty products"
+          git push
