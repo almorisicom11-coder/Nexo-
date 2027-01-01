@@ -8,9 +8,10 @@
 
   // منتجات أمثلة: عدّل الأسماء والأسعار بما تبيعه فعلاً
   const extra = [
-    ['clothes', 'تيشيرت قطني', 4000], ['clothes', 'هودي شتوي', 9000],
-    ['clothes', 'قميص رسمي', 7000], ['clothes', 'عباية عملية', 12000],
-    ['clothes', 'بنطال جينز', 8000],
+    ['clothes', 'تيشيرت رجالي lululemon أسود — $102', 0],
+    ['clothes', 'فستان ميدي Wren كحلي — $99', 0],
+    ['clothes', 'فستان ماكسي superdown Amai أسود — $97', 0],
+    ['clothes', 'توب superdown Frasier أبيض — $102', 0],
     ['beauty', 'ماسك Mamaearth ببذور الكتان لإصلاح الشعر', 0],
     ['beauty', 'شامبو L’Oreal Paris Hyaluron Pure 340 مل', 0],
     ['beauty', 'سيروم الشعر Pilgrim ريدنسيل وأناجين 100 مل', 0],
@@ -33,8 +34,8 @@
 
   const added = [...extra, ...templates];
   DEFAULT_PRODUCTS.push(...added);
-  try { if (!localStorage.getItem('nexo_extra_v2')) state.products = state.products.filter(p => !/^x\d+$/.test(p.id)); } catch (e) {}
-  [['nexo_extra_v2', extra], ['nexo_tpl_v1', templates]].forEach(([flag, list]) => {
+  try { if (!localStorage.getItem('nexo_extra_v3')) state.products = state.products.filter(p => !/^x\d+$/.test(p.id)); } catch (e) {}
+  [['nexo_extra_v3', extra], ['nexo_tpl_v1', templates]].forEach(([flag, list]) => {
     const add = () => state.products.push(...list.filter(x => !state.products.some(p => p.id === x.id)));
     try {
       if (!localStorage.getItem(flag)) {
@@ -72,7 +73,7 @@
       [...rail.children].forEach(c => c.classList.toggle('on', c === b));
       const p = state.products.find(p => p.id === x.id) || x;
       const cap = document.getElementById('nx-cap');
-      cap.innerHTML = escapeHtml(p.name) + ' · ' + formatPrice(p.price) + ' <button type="button" class="underline text-teal-700">أضف للسلة</button>';
+      cap.innerHTML = escapeHtml(p.name) + (p.price > 0 ? ' · ' + formatPrice(p.price) : '') + ' <button type="button" class="underline text-teal-700">أضف للسلة</button>';
       cap.querySelector('button').onclick = () => addToCart(x.id);
     };
     b.onclick = b.onpointerenter = pick;
@@ -174,10 +175,10 @@
     document.querySelectorAll('#products-grid [data-add]').forEach(b => {
       const p = state.products.find(x => x.id === b.dataset.add);
       if (!p || Number(p.price) > 0) return;
-      b.closest('article').querySelector('.items-baseline').textContent = 'السعر عبر واتساب';
+      b.closest('article').querySelector('.items-baseline').textContent = (p.name.match(/\$\d+/) || ['السعر عبر واتساب'])[0];
       const a = b.cloneNode();
-      a.textContent = 'اسأل عن السعر';
-      a.onclick = () => window.open('https://wa.me/' + state.settings.whatsapp + '?text=' + encodeURIComponent('كم سعر: ' + p.name), '_blank');
+      a.textContent = 'اطلب عبر واتساب';
+      a.onclick = () => window.open('https://wa.me/' + state.settings.whatsapp + '?text=' + encodeURIComponent('أريد طلب: ' + p.name), '_blank');
       b.replaceWith(a);
     });
   };
