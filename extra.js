@@ -143,9 +143,33 @@
   ['pointerup', 'pointerleave', 'pointercancel'].forEach(n => logo.addEventListener(n, () => clearTimeout(hold)));
   logo.addEventListener('contextmenu', e => e.preventDefault());
 
+  // إيقاف كود الخصم مؤقتاً
+  state.settings.coupons = {};
+  state.appliedCoupon = null;
+  document.getElementById('cart-coupon-box').style.display = 'none';
+  document.querySelector('[data-bot-q="أكواد الخصم"]').style.display = 'none';
+  document.querySelector('body > div').textContent = 'تأكيد الطلب عبر واتساب • محافظ محلية • دفع دولي عبر Binance P2P (USDT)';
+
+  // الدفع الدولي عبر Binance P2P
+  document.querySelector('input[value="wallet"]').closest('label').insertAdjacentHTML('afterend',
+    '<label class="flex items-center gap-2.5 p-3 border border-slate-200 rounded-xl cursor-pointer"><input type="radio" name="payment-method" value="binance" class="accent-teal-700" /><div><div class="text-sm font-bold">🌍 Binance P2P (USDT)</div><div class="text-[11px] text-slate-500">للدفع الدولي: نرسل لك المبلغ بالـ USDT وبيانات Binance على واتساب</div></div></label>');
+  document.querySelectorAll('input[name="payment-method"]').forEach(r => r.addEventListener('change', togglePaymentDetails));
+  document.getElementById('checkout-form').addEventListener('submit', () => {
+    if (!document.querySelector('input[value="binance"]').checked) return;
+    const box = document.getElementById('order-summary-text');
+    box.textContent = box.textContent.replace('الدفع عند الاستلام', 'Binance P2P (USDT) - بانتظار المبلغ وبيانات الدفع');
+    const wa = document.getElementById('order-wa-link');
+    wa.href = wa.href.split('?')[0] + '?text=' + encodeURIComponent(box.textContent);
+  });
+  const intl = [...document.querySelectorAll('main h3')].find(h => h.textContent.includes('الدولي'));
+  if (intl) {
+    intl.textContent = 'الدفع الدولي عبر Binance P2P';
+    intl.nextElementSibling.textContent = 'ادفع بعملة USDT من أي دولة، ونؤكد المبلغ معك على واتساب.';
+  }
+
   document.title = 'متجر Nexo';
   document.querySelector('main h2').textContent = 'ملابس وتجميل وإكسسوارات وقوالب';
-  document.querySelector('main > section p').textContent = 'اختر ما تحتاجه، وادفع عبر محفظتك، ونؤكد طلبك على واتساب.';
+  document.querySelector('main > section p').textContent = 'اختر ما تحتاجه، وادفع عبر محفظتك أو Binance، ونؤكد طلبك على واتساب.';
   document.getElementById('co-city').placeholder = 'المدينة والعنوان (للمنتجات التي تُشحن)';
   renderCategories();
   renderProducts();
